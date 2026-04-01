@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil Anime Restaurado</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Mrs+Saint+Delafield&family=Love+Light&family=Quicksand:wght@400;600&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        @keyframes rippleEffect { 0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; } }
+        @keyframes autoZoomSlow { 0%, 100% { transform: scale(1.1); } 50% { transform: scale(1.2); } }
+        @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+        @keyframes heartBeat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.15); } 28% { transform: scale(1); } 42% { transform: scale(1.15); } }
+        @keyframes heartCascade { 0% { transform: translateY(0) rotate(0deg); opacity: 0; } 10% { opacity: 0.8; } 90% { opacity: 0.8; } 100% { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+        @keyframes breathingZoom { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+        .ripple-ring { animation: rippleEffect 0.6s ease-out forwards; position: fixed; pointer-events: none; border: 2px solid #FF89A2; border-radius: 50%; width: 24px; height: 24px; z-index: 9999; }
+        .animate-auto-zoom { animation: autoZoomSlow 15s ease-in-out infinite; }
+        .animate-spin-slow { animation: spinSlow 20s linear infinite; }
+        .animate-shake { animation: shake 0.2s ease-in-out 0s 2; }
+        .animate-heartbeat { animation: heartBeat 1.2s infinite; }
+        .animate-heart-cascade { animation: heartCascade linear infinite; position: absolute; top: -50px; }
+        .animate-breathing { animation: breathingZoom 3s ease-in-out infinite; display: inline-block; }
+
+        .font-amore { font-family: 'Pinyon Script', 'Mrs Saint Delafield', cursive; }
+        .font-msg { font-family: 'Quicksand', sans-serif; }
+        
+        .custom-scrollbar::-webkit-scrollbar { width: 5px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #ff89a2; border-radius: 10px; }
+        
+        body { 
+            background-color: #050505; 
+            color: white; 
+            overflow: hidden; 
+            margin: 0; 
+            height: 100vh; 
+            width: 100vw; 
+            font-family: sans-serif;
+            display: flex;
+            align-items: center; 
+            justify-content: center;
+        }
+        
+        #main-image-container img { transition: transform 0.4s ease-out; }
+    </style>
+</head>
+<body class="select-none">
+
+    <!-- WALLPAPER RESTAURADO -->
+    <div id="wallpaper" class="fixed inset-0 z-0 pointer-events-none bg-cover bg-center opacity-[0.35]" style="background-image: url('https://xatimg.com/image/1Git7J9hifjP.png');"></div>
+
+    <!-- CASCADA DE CORAZONES -->
+    <div id="heart-cascade-container" class="fixed inset-0 pointer-events-none z-[100] overflow-hidden hidden"></div>
+
+    <!-- AUDIO -->
+    <audio id="bg-audio" loop>
+        <source src="https://www.dropbox.com/scl/fi/63xu22zndkz5y3i18eo5s/Chord-Overstreet-Hold-On.mp3?rlkey=hcqsagn4bcj6dfxqjor3a0ol3&st=hncse85n&raw=1" type="audio/mpeg">
+    </audio>
+
+    <!-- UI PRINCIPAL -->
+    <div class="max-w-[1400px] w-full h-[85vh] flex flex-row gap-4 relative z-10 items-end p-2 md:p-4">
+        
+        <!-- WIDGETS IZQUIERDA -->
+        <div class="flex flex-col items-center gap-3 w-[80px] h-full shrink-0 justify-end pb-8">
+            <div id="ring-married" onclick="window.open('https://xat.me/xTakis', '_blank')" class="w-16 h-16 relative flex items-center justify-center mb-1 cursor-pointer group">
+                <div class="absolute inset-0 flex items-center justify-center animate-spin-slow pointer-events-none">
+                    <script>
+                        for(let i=0; i<8; i++) document.write(`<div class="absolute" style="transform: rotate(${i * 45}deg) translateY(-36px)"><i data-lucide="heart" class="w-2 h-2 text-[#ff89a2] fill-[#ff89a2]"></i></div>`);
+                    </script>
+                </div>
+                <!-- Anillos a 30% -->
+                <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-transparent hover:border-[#ff89a2] transition-all bg-[#111]/30 shadow-xl relative z-10">
+                    <img src="https://xatimg.com/image/I95vTaMO4j8f.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform" alt="Imagen Casados">
+                </div>
+            </div>
+
+            <div id="ring-galeria" onclick="window.open('https://www.flickr.com/photos/takisdesign/', '_blank')" class="w-16 h-16 relative flex items-center justify-center mb-1 cursor-pointer group">
+                <div class="absolute inset-0 flex items-center justify-center animate-spin-slow pointer-events-none" style="animation-direction: reverse;">
+                    <script>
+                        for(let i=0; i<8; i++) document.write(`<div class="absolute" style="transform: rotate(${i * 45}deg) translateY(-32px)"><i data-lucide="heart" class="w-1.5 h-1.5 text-white fill-white opacity-80"></i></div>`);
+                    </script>
+                </div>
+                <!-- Anillos a 30% -->
+                <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-transparent hover:border-[#ff89a2] transition-all bg-[#111]/30 shadow-xl relative z-10">
+                    <img src="https://xatimg.com/image/thpx0MdSPb1C.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform" alt="Imagen Galería">
+                </div>
+            </div>
+
+            <!-- Cápsula izquierda a 30% -->
+            <div class="w-full py-4 bg-[#111]/30 backdrop-blur-md rounded-full flex flex-col items-center gap-4 border border-white/5 shadow-2xl">
+                <div class="flex flex-col gap-3 items-center">
+                    <div onclick="window.open('https://xat.me/xTakis', '_blank')" class="flex flex-col items-center cursor-pointer group">
+                        <i data-lucide="heart" class="w-4 h-4 fill-white hover:scale-110 transition-transform"></i>
+                        <span class="text-[7px] font-bold text-[#ff89a2] uppercase mt-1">Married</span>
+                    </div>
+                    <div onclick="window.open('https://www.flickr.com/photos/takisdesign/', '_blank')" class="flex flex-col items-center cursor-pointer group">
+                        <i data-lucide="heart" class="w-4 h-4 fill-white hover:scale-110 transition-transform"></i>
+                        <span class="text-[7px] font-bold text-[#ff89a2] uppercase mt-1">Galería</span>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center gap-2 border-t border-white/5 pt-3 w-full">
+                    <button onclick="setLang('EN')" class="text-[8px] font-bold lang-btn" id="btn-en">EN</button>
+                    <button onclick="setLang('ES')" class="text-[8px] font-bold lang-btn text-[#ff89a2]" id="btn-es">ES</button>
+                </div>
+                <div class="flex flex-col items-center text-[#ff89a2] mt-1 cursor-pointer hover:scale-110 transition-transform" onclick="openStats()" title="Ver visitas por país">
+                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                    <span id="visits-count" class="text-[9px] font-bold">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- WIDGETS CENTRO -->
+        <div id="desktop-widgets" class="hidden lg:flex flex-col justify-end pb-8 w-[110px] shrink-0 h-full gap-4 transition-all duration-500">
+            <!-- Cápsula fecha a 30% -->
+            <div class="bg-[#111]/30 backdrop-blur-xl rounded-[2rem] p-4 flex flex-col items-center border border-white/5 shadow-xl">
+                <span id="cal-day" class="text-4xl font-light leading-none animate-breathing">--</span>
+                <span id="cal-month" class="text-[9px] font-bold text-[#ff89a2] tracking-widest uppercase">---</span>
+            </div>
+            <!-- Cápsula controles a 30% -->
+            <div class="h-[210px] bg-[#111]/30 backdrop-blur-xl rounded-[2.5rem] flex flex-col items-center justify-between py-5 border border-white/5 shadow-xl">
+                <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center relative shadow-inner group overflow-hidden">
+                    <i data-lucide="heart" class="w-6 h-6 text-[#d53053] animate-heartbeat fill-[#d53053]" id="fill-heart-icon"></i>
+                    <div class="absolute inset-0 bg-white/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span id="fill-percent" class="text-[9px] font-black text-[#ff89a2]">0%</span>
+                    </div>
+                </div>
+                <div class="text-center px-1">
+                    <span id="days-passed" class="text-[11px] font-black block tracking-tighter">0 DÍAS</span>
+                    <span id="days-left-msg" class="text-[8px] font-bold text-[#ff89a2] uppercase leading-none">Cargando...</span>
+                </div>
+                <!-- Botón Play blanco -->
+                <button id="play-btn" onclick="togglePlay(event)" class="w-8 h-8 rounded-full bg-white text-[#ff89a2] flex items-center justify-center shadow-lg active:scale-90 transition-all">
+                    <i data-lucide="play" class="w-3.5 h-3.5 fill-[#ff89a2]"></i>
+                </button>
+                <button id="toggle-cascade" onclick="toggleCascade()" class="w-9 h-9 rounded-full bg-[#ff89a2]/70 text-white flex items-center justify-center shadow-md active:scale-90 transition-all">
+                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="flex-1 flex flex-row gap-4 h-full items-end pb-2 overflow-hidden">
+            
+            <!-- COLUMNA CENTRAL -->
+            <div class="flex-[1.8] flex flex-col items-center h-full min-w-0">
+                <div class="flex flex-col items-center w-full shrink-0">
+                    <h1 class="text-5xl md:text-6xl font-amore text-white tracking-widest mb-3 drop-shadow-[0_0_10px_rgba(255,137,162,0.3)] text-center">`Coquita~</h1>
+                    <!-- Cápsula navegación a 30% -->
+                    <div class="z-[50] bg-[#111]/30 backdrop-blur-lg px-8 py-2.5 rounded-full flex items-center gap-10 border border-white/10 shadow-xl mb-6">
+                        <button onclick="setTab('INICIO')" id="tab-INICIO" class="tab-btn px-4 py-1 rounded-full text-[10px] font-bold tracking-[0.25em] transition-all bg-[#ff89a2]/70 text-white">INICIO</button>
+                        <button onclick="setTab('CARRETE')" id="tab-CARRETE" class="tab-btn px-4 py-1 rounded-full text-[10px] font-bold tracking-[0.25em] transition-all text-gray-400 hover:text-white">CARRETE</button>
+                        <button onclick="setTab('RECUERDOS')" id="tab-RECUERDOS" class="tab-btn px-4 py-1 rounded-full text-[10px] font-bold tracking-[0.25em] transition-all text-gray-400 hover:text-white">RECUERDOS</button>
+                    </div>
+                </div>
+
+                <!-- CUADRO PRINCIPAL IMAGEN (SE MANTIENE AL 50%) -->
+                <div id="main-content-window" class="w-full flex-1 relative rounded-[3rem] overflow-hidden bg-[#111]/50 shadow-2xl border border-white/5 group mb-8">
+                    
+                    <div id="view-INICIO" class="w-full h-full cursor-grab active:cursor-grabbing relative overflow-hidden">
+                        <img src="https://xatimg.com/image/38c2BtK9XY3t.png" class="w-full h-full object-cover animate-auto-zoom" id="draggable-img" alt="Imagen Principal Anime">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none"></div>
+                    </div>
+
+                    <!-- VISTAS GALERÍA CON SCROLL DESPEGADO -->
+                    <div id="view-CARRETE" class="w-full h-full py-10 flex justify-center bg-[#0a0a0a]/50 hidden">
+                        <div class="w-[92%] h-full overflow-y-auto custom-scrollbar pr-4">
+                            <div class="columns-3 gap-6 space-y-6 pb-6" id="carrete-grid"></div>
+                        </div>
+                    </div>
+
+                    <div id="view-RECUERDOS" class="w-full h-full py-10 flex justify-center bg-[#0a0a0a]/50 hidden">
+                        <div class="w-[92%] h-full overflow-y-auto custom-scrollbar pr-4">
+                            <div class="columns-2 gap-8 space-y-8 pb-6" id="recuerdos-grid"></div>
+                        </div>
+                    </div>
+
+                    <div class="absolute inset-0 rounded-[3rem] pointer-events-none z-[60] ring-[1px] ring-inset ring-[#ff89a2]/40"></div>
+                </div>
+
+                <div class="flex flex-col items-center pointer-events-none opacity-40 pb-2 shrink-0">
+                    <span class="text-[10px] text-gray-400 tracking-[0.2em] uppercase">тaкιѕ™ DESIGN</span>
+                </div>
+            </div>
+
+            <!-- COLUMNA DERECHA -->
+            <div class="flex-1 flex flex-col gap-4 h-full justify-end min-w-[320px] pb-8">
+                <!-- CUADRO DEDICATORIA (SE MANTIENE AL 50%) -->
+                <div class="flex-[1.2] bg-[#111]/50 backdrop-blur-xl rounded-[2.5rem] border border-white/5 shadow-2xl flex flex-col overflow-hidden relative">
+                    <div class="px-6 py-3 border-b border-white/5 flex items-center justify-center bg-white/5 shrink-0">
+                        <span class="text-[10px] font-bold tracking-[0.4em] text-[#ff89a2] uppercase">Dedicatoria</span>
+                    </div>
+                    <div class="flex-1 overflow-y-auto custom-scrollbar p-6 flex flex-col items-center">
+                        <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-[#ff89a2]/30 mb-4 transition-transform duration-300 hover:scale-110 active:scale-105 cursor-pointer shadow-lg shrink-0">
+                            <img src="https://xatimg.com/image/WJS8j7bIDf7e.jpg" class="w-full h-full object-cover" alt="Perfil Dedicatoria">
+                        </div>
+                        <p class="text-[14px] font-msg leading-relaxed text-gray-200 italic text-center whitespace-pre-wrap flex-1" id="dedication-text"></p>
+                        <div class="mt-6 pt-4 border-t border-white/5 text-center shrink-0 w-full">
+                            <span class="text-[#ff89a2] font-bold tracking-[0.4em] text-[10px] uppercase block drop-shadow-[0_0_5px_rgba(255,137,162,0.3)]">Atte: Tu Takito ♡</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botones Inferiores Cápsulas (Ajustados a 30%) -->
+                <div class="flex gap-4 h-[90px]">
+                    <div onclick="openMessages()" class="flex-1 bg-[#111]/30 backdrop-blur-xl rounded-[2rem] border border-white/5 shadow-2xl flex items-center justify-center overflow-hidden relative cursor-pointer group hover:bg-[#111]/50 transition-all">
+                        <div id="unread-badge" class="absolute top-3 right-5 z-20 scale-110 animate-bounce hidden">
+                            <div class="relative flex items-center justify-center">
+                                <i data-lucide="heart" class="w-5 h-5 text-[#ff89a2] fill-[#ff89a2] drop-shadow-[0_0_5px_rgba(255,137,162,0.5)]"></i>
+                                <span id="unread-count" class="absolute text-[8px] font-black text-white mt-[-2px]">0</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-center gap-1 relative z-10">
+                            <div class="w-8 h-8 rounded-full bg-[#ff89a2]/10 flex items-center justify-center group-hover:scale-110 transition-transform text-[#ff89a2]">
+                                <i data-lucide="message-square-heart" class="w-4 h-4"></i>
+                            </div>
+                            <span class="text-[8px] font-bold tracking-[0.3em] text-[#ff89a2] uppercase">Mensajes</span>
+                        </div>
+                    </div>
+
+                    <div onclick="toggleViewMode()" class="flex-1 bg-[#111]/30 backdrop-blur-xl rounded-[2rem] border border-white/5 shadow-2xl flex items-center justify-center overflow-hidden relative cursor-pointer group hover:bg-[#111]/50 transition-all">
+                        <div class="flex flex-col items-center gap-1 relative z-10">
+                            <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:scale-110 transition-transform text-[#ff89a2]" id="view-mode-icon">
+                                <i data-lucide="monitor" class="w-4 h-4"></i>
+                            </div>
+                            <span id="view-mode-text" class="text-[8px] font-bold tracking-[0.3em] text-gray-400 uppercase group-hover:text-white">Modo: PC</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL MENSAJES -->
+    <div id="modal-secrets" class="fixed inset-0 z-[100] flex items-center justify-center p-4 backdrop-blur-xl bg-black/60 hidden">
+        <div class="max-w-2xl w-full h-[85vh] bg-[#111]/80 rounded-[3rem] border border-[#ff89a2]/40 shadow-[0_0_50px_rgba(255,137,162,0.2)] flex flex-col relative overflow-hidden">
+            <div class="px-8 py-6 border-b border-white/10 flex items-center justify-between bg-white/5">
+                <div class="flex items-center gap-3 text-[#ff89a2]">
+                    <i data-lucide="message-square-heart" class="w-6 h-6"></i>
+                    <h2 class="text-xl font-bold tracking-[0.3em] uppercase">Muro de Recuerdos</h2>
+                </div>
+                <button onclick="closeMessages()" class="p-2 hover:bg-white/10 rounded-full transition-all text-white/50 hover:text-white">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div id="messages-list" class="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-5 bg-black/20"></div>
+            <div class="p-6 bg-black/40 border-t border-white/10 shrink-0">
+                <div id="write-lock-section" class="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/10">
+                    <i data-lucide="lock" class="text-[#ff89a2]/50 w-5 h-5"></i>
+                    <input type="password" id="write-pass-input" placeholder="Contraseña para escribir..." class="flex-1 bg-transparent border-none text-sm focus:ring-0 placeholder:text-gray-600 text-white">
+                    <span class="text-[9px] uppercase tracking-tighter text-gray-500 font-bold">Escritura Bloqueada</span>
+                </div>
+                <form id="write-form" onsubmit="postSecret(event)" class="flex flex-col gap-4 hidden">
+                    <div class="flex gap-4">
+                        <input type="text" id="visitor-name" placeholder="Tu Nombre..." required class="flex-[0.3] bg-[#050505] border border-white/10 rounded-2xl px-5 py-3 text-sm focus:outline-none focus:border-[#ff89a2]/60 text-white">
+                        <input type="text" id="new-secret" placeholder="Deja un mensaje para siempre..." required class="flex-[0.7] bg-[#050505] border border-white/10 rounded-2xl px-5 py-3 text-sm focus:outline-none focus:border-[#ff89a2]/60 text-white">
+                        <button type="submit" class="p-3 bg-[#ff89a2]/70 hover:bg-[#ff708f] text-white rounded-2xl transition-all shadow-lg hover:scale-105 active:scale-95">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL BORRAR -->
+    <div id="modal-delete" class="fixed inset-0 z-[150] bg-[#050505]/95 backdrop-blur-md flex items-center justify-center hidden">
+        <div class="flex flex-col items-center gap-6 p-10 max-w-sm text-center">
+            <div class="w-16 h-16 rounded-full bg-red-500/20 flex items-center justify-center text-red-400">
+                <i data-lucide="shield-alert" class="w-8 h-8"></i>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold mb-2 tracking-widest uppercase">Confirmar Borrado</h3>
+                <p class="text-xs text-gray-400">Ingresa la contraseña maestra para eliminar este recuerdo permanentemente.</p>
+            </div>
+            <div class="w-full flex flex-col gap-3">
+                <input type="password" id="delete-pass-input" placeholder="Contraseña..." class="bg-black border border-white/10 rounded-2xl px-6 py-3 text-sm text-center focus:outline-none focus:border-red-500 text-white">
+                <div class="flex gap-3 mt-2">
+                    <button onclick="cancelDelete()" class="flex-1 bg-white/5 hover:bg-white/10 py-3 rounded-2xl text-[10px] uppercase font-bold tracking-widest transition-all">Cancelar</button>
+                    <button onclick="confirmDelete()" class="flex-1 bg-red-500/70 hover:bg-red-500 py-3 rounded-2xl text-[10px] uppercase font-bold tracking-widest transition-all">Borrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL ESTADÍSTICAS PAÍSES -->
+    <div id="modal-stats" class="fixed inset-0 z-[150] bg-black/80 backdrop-blur-md flex items-center justify-center hidden">
+        <div class="bg-[#111] border border-white/10 shadow-[0_0_30px_rgba(255,137,162,0.15)] rounded-[2rem] p-6 w-80 max-w-[90vw]">
+            <div class="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
+                <h3 class="text-[#ff89a2] font-bold tracking-[0.2em] uppercase text-xs flex items-center gap-2">
+                    <i data-lucide="globe" class="w-4 h-4"></i> Visitas Reales
+                </h3>
+                <button onclick="closeStats()" class="text-gray-500 hover:text-white transition-colors"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div id="stats-list" class="space-y-3 max-h-[50vh] overflow-y-auto custom-scrollbar pr-2">
+                <!-- Países inyectados aquí -->
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" class="fixed inset-0 z-[200] bg-black/98 flex items-center justify-center p-4 md:p-10 backdrop-blur-md hidden cursor-zoom-out">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 z-[210] text-[#ff80a2] hover:scale-125 hover:rotate-90 transition-all"><i data-lucide="x" class="w-10 h-10"></i></button>
+        <button onclick="prevImg(event)" class="absolute left-4 md:left-8 z-[210] text-[#ff80a2] hover:scale-125 transition-all"><i data-lucide="chevron-left" class="w-14 h-14"></i></button>
+        <div class="relative flex items-center justify-center w-full h-full max-w-[90vw] max-h-[75vh]">
+            <img id="lightbox-img" src="" class="max-w-full max-h-full rounded-2xl shadow-[0_0_80px_rgba(255,128,162,0.15)] object-contain border border-white/10 select-none cursor-default" alt="Full view">
+        </div>
+        <button onclick="nextImg(event)" class="absolute right-4 md:right-8 z-[210] text-[#ff80a2] hover:scale-125 transition-all"><i data-lucide="chevron-right" class="w-14 h-14"></i></button>
+    </div>
+
+    <!-- FIREBASE & LOGIC -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js';
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js';
+        import { getFirestore, doc, setDoc, updateDoc, onSnapshot, getDoc, increment, collection, addDoc, serverTimestamp, deleteDoc } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js';
+
+        let firebaseConfig = {};
+        let isFirebaseActive = false;
+        
+        try {
+            if (typeof __firebase_config !== 'undefined') {
+                firebaseConfig = JSON.parse(__firebase_config);
+                isFirebaseActive = true;
+            } else {
+                // CONFIGURACIÓN PARA GITHUB CON TUS CLAVES REALES
+                firebaseConfig = {
+                    apiKey: "AIzaSyBIf4-Sls4zIk2aj6GOI_Ol9HtKGKlI_Ag",
+                    authDomain: "perfilanime-8809f.firebaseapp.com",
+                    projectId: "perfilanime-8809f",
+                    storageBucket: "perfilanime-8809f.firebasestorage.app",
+                    messagingSenderId: "162868028576",
+                    appId: "1:162868028576:web:88f6276ab5c779bb6fd5c5"
+                };
+                if (firebaseConfig.apiKey !== "TU_API_KEY") isFirebaseActive = true;
+            }
+        } catch (e) { console.error(e); }
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let app, auth, db;
+        if (isFirebaseActive) {
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+        }
+
+        let currentUser = null;
+        let activeTab = 'INICIO';
+        let viewMode = 'DESKTOP';
+        let lang = 'ES';
+        let isPlaying = false;
+        let showHeartsOverlay = false;
+        let lastReadTimestamp = 0;
+        let secretsMessages = [];
+        let currentStats = {};
+        let galleryImages = ["https://xatimg.com/image/UwVRSWfw8vEV.jpg","https://xatimg.com/image/VHwozNmivrPn.jpg","https://xatimg.com/image/v36lVpHCwLUo.jpg","https://xatimg.com/image/Kt7ybMUvDQ5S.jpg","https://xatimg.com/image/QZ6SfYUZzlHC.jpg","https://xatimg.com/image/UTbagJfZ2Tty.jpg","https://xatimg.com/image/7cnPWTHlITIX.jpg","https://xatimg.com/image/Z0cB7TZYEc36.jpg","https://xatimg.com/image/w8dRYqKWxW2X.jpg","https://xatimg.com/image/YYMWgLcTZiWv.jpg","https://xatimg.com/image/yBIuwWJo7Ykt.jpg","https://xatimg.com/image/N3Sev3WBjNiD.jpg","https://xatimg.com/image/bFY09lxUFakd.jpg","https://xatimg.com/image/iWgqaYoCtCj1.jpg","https://xatimg.com/image/0NmyyC9Q2BKJ.jpg","https://xatimg.com/image/TWYWd4JNT4Xt.jpg","https://xatimg.com/image/2MOYxojbWX64.jpg","https://xatimg.com/image/uFrBp1yCVFU9.jpg","https://xatimg.com/image/dL0FYD9TqycU.jpg","https://xatimg.com/image/a7FX96ws4Wj3.jpg","https://xatimg.com/image/KXVhmdftIvsI.jpg"];
+        let recuerdosImages = ["https://xatimg.com/image/LzhDHmlMmT9G.jpg", "https://xatimg.com/image/Mvc6zINOom5t.png", "https://xatimg.com/image/5s9mgeykvOyW.png", "https://xatimg.com/image/2BLmWSY2JAWI.png", "https://xatimg.com/image/zyqXr0yhCaCi.png"];
+        let currentGalleryIndex = 0;
+        let deleteTargetId = null;
+
+        const dedicationText = `Hola mi amoooooor, la verdad es que moría por hacerte saber una vez más cuan importante eres para mí asi que voy a ser honesto contigo: no sé en qué momento te volviste tan importante para mí. Según yo todo iba tranquilo, normal… y de repente ya ando pensando en ti a cada rato, sonriendo como tonto cuando me acuerdo de algo que dijiste, y hasta extrañándote aunque hayan pasado cinco minutos.\n\nLa neta es que tienes algo peligroso… porque no solo me gustas, me encantas en todos los sentidos. Me gusta tu forma de ser, tu risa, tu manera de hablar… y también cómo, sin hacer mucho, logras provocarme más de lo que debería admitir… y más cuando andas en tu modo Coquita, porque ahí sí ya valí.\n\nContigo todo se siente diferente. Puedes hacer que un día normal se vuelva especial, o que yo esté de malas y en dos minutos ya me tengas riendo otra vez. Aunque también hay que decirlo… tienes un talento especial para dejarme pensando cosas que mejor ni digo en voz alta, porque luego me exhibo solo… y peor tantito cuando se me antojan tus besos como si fueran mis Takis favoritos.\n\nY sí, puede que a veces me haga el interesante… pero la verdad es que contigo se me cae todo el teatro. Me tienes bien ganado. Eres ese tipo de persona que no solo quiero para pasar el rato… sino para quedarme, para seguir compartiendo momentos, risas, y también uno que otro beso robado (o varios, si me dejas).\n\nGracias por ser tú, por aguantarme, por hacerme sentir así… y por convertirte, sin pedir permiso, en una de mis partes favoritas del día.\n\nY solo para que te quede claro… si te sigo molestando, es porque me encantas. Y si te sigo buscando… es porque contigo siempre quiero un poquito más… aunque eso incluya robarte una Coquita y unos Takis solo para tener pretexto de verte. 🩷💚`;
+
+        window.onload = async () => {
+            document.getElementById('dedication-text').innerText = dedicationText;
+            initDate();
+            renderGrids();
+            lucide.createIcons();
+
+            window.addEventListener('mousedown', startMusic);
+            window.addEventListener('touchstart', startMusic);
+            window.addEventListener('mousedown', createRipple);
+
+            if (isFirebaseActive) {
+                if (initialAuthToken) await signInWithCustomToken(auth, initialAuthToken).catch(() => signInAnonymously(auth));
+                else await signInAnonymously(auth);
+
+                onAuthStateChanged(auth, (user) => {
+                    currentUser = user;
+                    if(user) initFirestore();
+                });
+            } else {
+                console.warn("Base de datos inactiva: Interfaz cargada en modo Solo Lectura.");
+            }
+            
+            const dragImg = document.getElementById('draggable-img');
+            let isDragging = false;
+            let startX, startY, currentX = 0, currentY = 0;
+            
+            dragImg.addEventListener('mousedown', e => {
+                isDragging = true;
+                startX = e.clientX - currentX;
+                startY = e.clientY - currentY;
+            });
+            window.addEventListener('mousemove', e => {
+                if(!isDragging) return;
+                currentX = e.clientX - startX;
+                currentY = e.clientY - startY;
+                dragImg.style.transform = `translate(${currentX}px, ${currentY}px)`;
+            });
+            window.addEventListener('mouseup', () => isDragging = false);
+            
+            document.getElementById('write-pass-input').addEventListener('input', e => {
+                if(e.target.value === '0312') {
+                    document.getElementById('write-lock-section').classList.add('hidden');
+                    document.getElementById('write-form').classList.remove('hidden');
+                }
+            });
+        };
+
+        function startMusic() {
+            const audio = document.getElementById('bg-audio');
+            if(!isPlaying) {
+                audio.play().catch(() => {});
+                isPlaying = true;
+                updateMusicUI();
+            }
+            window.removeEventListener('mousedown', startMusic);
+            window.removeEventListener('touchstart', startMusic);
+        }
+
+        window.togglePlay = (e) => {
+            const audio = document.getElementById('bg-audio');
+            e.stopPropagation();
+            if(audio.paused) audio.play();
+            else audio.pause();
+            isPlaying = !audio.paused;
+            updateMusicUI();
+        }
+
+        function updateMusicUI() {
+            const btn = document.getElementById('play-btn');
+            btn.innerHTML = isPlaying ? '<i data-lucide="pause" class="w-3.5 h-3.5 text-[#ff89a2] fill-[#ff89a2]"></i>' : '<i data-lucide="play" class="w-3.5 h-3.5 text-[#ff89a2] fill-[#ff89a2]"></i>';
+            lucide.createIcons();
+        }
+
+        window.toggleCascade = () => {
+            showHeartsOverlay = !showHeartsOverlay;
+            const container = document.getElementById('heart-cascade-container');
+            const btn = document.getElementById('toggle-cascade');
+            if(showHeartsOverlay) {
+                container.classList.remove('hidden');
+                container.innerHTML = '';
+                for(let i=0; i<25; i++) {
+                    const h = document.createElement('div');
+                    h.className = 'absolute animate-heart-cascade opacity-80';
+                    h.style.left = Math.random()*100 + '%';
+                    h.style.animationDelay = Math.random()*5 + 's';
+                    h.style.animationDuration = (3 + Math.random()*4) + 's';
+                    h.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="#ff89a2" stroke="#ff89a2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.505 4.044 3 5.5L12 21l7-7Z"/></svg>';
+                    container.appendChild(h);
+                }
+                btn.innerHTML = '<i data-lucide="arrow-up" class="w-4 h-4 text-white"></i>';
+            } else {
+                container.classList.add('hidden');
+                btn.innerHTML = '<i data-lucide="arrow-down" class="w-4 h-4 text-white"></i>';
+            }
+            lucide.createIcons();
+        }
+
+        window.toggleViewMode = () => {
+            viewMode = viewMode === 'DESKTOP' ? 'MOBILE' : 'DESKTOP';
+            const widgets = document.getElementById('desktop-widgets');
+            const icon = document.getElementById('view-mode-icon');
+            const text = document.getElementById('view-mode-text');
+            if(viewMode === 'MOBILE') {
+                widgets.classList.add('hidden');
+                icon.innerHTML = '<i data-lucide="smartphone" class="w-4 h-4"></i>';
+                text.innerText = 'Modo: Móvil';
+            } else {
+                widgets.classList.remove('hidden');
+                icon.innerHTML = '<i data-lucide="monitor" class="w-4 h-4"></i>';
+                text.innerText = 'Modo: PC';
+            }
+            lucide.createIcons();
+        };
+
+        window.setTab = (tab) => {
+            activeTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('bg-[#ff89a2]/70', 'text-white');
+                b.classList.add('text-gray-400');
+            });
+            const activeBtn = document.getElementById('tab-'+tab);
+            activeBtn.classList.remove('text-gray-400');
+            activeBtn.classList.add('bg-[#ff89a2]/70', 'text-white');
+            document.getElementById('view-INICIO').classList.add('hidden');
+            document.getElementById('view-CARRETE').classList.add('hidden');
+            document.getElementById('view-RECUERDOS').classList.add('hidden');
+            document.getElementById('view-'+tab).classList.remove('hidden');
+        };
+
+        async function getUserCountry() {
+            try {
+                const res = await fetch('https://get.geojs.io/v1/ip/country.json');
+                const data = await res.json();
+                return data.country; 
+            } catch (e) { return 'UNKNOWN'; }
+        }
+
+        async function initFirestore() {
+            if (!isFirebaseActive || !currentUser) return; 
+            
+            const country = await getUserCountry();
+            const visitsRef = doc(db, 'artifacts', appId, 'public', 'data', 'stats', 'visits_countries');
+            
+            if (!sessionStorage.getItem('visited')) {
+                await setDoc(visitsRef, { 
+                    total: increment(1),
+                    [country]: increment(1)
+                }, { merge: true }).catch(err => console.error(err));
+                sessionStorage.setItem('visited', 'true');
+            }
+
+            onSnapshot(visitsRef, (d) => { 
+                if(d.exists()) {
+                    currentStats = d.data();
+                    document.getElementById('visits-count').innerText = currentStats.total || 0; 
+                }
+            }, err => console.error(err));
+
+            const secretsRef = collection(db, 'artifacts', appId, 'public', 'data', 'secrets');
+            onSnapshot(secretsRef, (snapshot) => {
+                secretsMessages = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
+                    .sort((a, b) => (b.timestamp?.seconds || 0) - (a.timestamp?.seconds || 0));
+                renderMessages();
+                updateUnreadCount();
+            }, err => console.error(err));
+
+            const userReadRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'lastRead');
+            onSnapshot(userReadRef, (docSnap) => {
+                if (docSnap.exists()) {
+                    lastReadTimestamp = docSnap.data().timestamp?.seconds || 0;
+                    updateUnreadCount();
+                }
+            }, err => console.error(err));
+        }
+
+        window.postSecret = async (e) => {
+            e.preventDefault();
+            if (!isFirebaseActive) {
+                alert("Para guardar mensajes reales en GitHub, necesitas agregar tus credenciales de Firebase en el código fuente.");
+                return;
+            }
+            const text = document.getElementById('new-secret').value;
+            const name = document.getElementById('visitor-name').value;
+            if(!text || !name || !currentUser) return;
+            try {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'secrets'), { text, name, timestamp: serverTimestamp(), userId: currentUser.uid });
+                document.getElementById('new-secret').value = '';
+            } catch (error) { console.error("Error al guardar el mensaje: ", error); }
+        }
+
+        window.initiateDelete = (id) => { deleteTargetId = id; document.getElementById('modal-delete').classList.remove('hidden'); }
+        window.cancelDelete = () => { deleteTargetId = null; document.getElementById('modal-delete').classList.add('hidden'); document.getElementById('delete-pass-input').value = ''; }
+        window.confirmDelete = async () => {
+            const pass = document.getElementById('delete-pass-input').value;
+            if(pass === 'manguito') { 
+                if (isFirebaseActive) {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'secrets', deleteTargetId)); 
+                }
+                cancelDelete(); 
+            }
+            else { 
+                document.getElementById('delete-pass-input').classList.add('animate-shake', 'border-red-500');
+                setTimeout(() => document.getElementById('delete-pass-input').classList.remove('animate-shake', 'border-red-500'), 1000);
+            }
+        }
+
+        function renderMessages() {
+            const list = document.getElementById('messages-list');
+            if(secretsMessages.length === 0) list.innerHTML = `<div class="h-full flex flex-col items-center justify-center opacity-30 italic"><i data-lucide="image" class="w-12 h-12 mb-4"></i><p>Aún no hay mensajes...</p></div>`;
+            else list.innerHTML = secretsMessages.map(msg => `
+                <div class="bg-white/5 rounded-3xl p-5 border border-white/5 relative group transition-all hover:bg-white/[0.08]">
+                    <div class="flex justify-between items-start mb-3">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full bg-[#ff89a2]/20 flex items-center justify-center text-[#ff89a2]"><i data-lucide="user" class="w-3.5 h-3.5"></i></div>
+                            <span class="text-xs font-bold text-[#ff89a2] uppercase tracking-wider">${msg.name}</span>
+                        </div>
+                        <button onclick="initiateDelete('${msg.id}')" class="opacity-0 group-hover:opacity-100 p-2 hover:bg-red-500/20 text-gray-500 hover:text-red-400 rounded-lg transition-all"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>
+                    <p class="text-sm font-msg text-gray-100 leading-relaxed pr-6">${msg.text}</p>
+                    <div class="mt-4 flex items-center justify-end gap-2 opacity-30 italic">
+                        <i data-lucide="history" class="w-3 h-3"></i>
+                        <span class="text-[10px] font-bold">${msg.timestamp ? new Date(msg.timestamp.seconds*1000).toLocaleString() : 'Reciente'}</span>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function updateUnreadCount() {
+            const count = secretsMessages.filter(m => m.timestamp && m.timestamp.seconds > lastReadTimestamp).length;
+            const badge = document.getElementById('unread-badge');
+            if(count > 0) { badge.classList.remove('hidden'); document.getElementById('unread-count').innerText = count; }
+            else badge.classList.add('hidden');
+        }
+
+        window.openStats = () => {
+            const list = document.getElementById('stats-list');
+            let html = '';
+            const sortedCountries = Object.keys(currentStats)
+                .filter(k => k !== 'total' && k !== 'UNKNOWN')
+                .sort((a, b) => currentStats[b] - currentStats[a]);
+                
+            sortedCountries.forEach(code => {
+                const count = currentStats[code];
+                const flagUrl = `https://flagcdn.com/w40/${code.toLowerCase()}.png`;
+                html += `
+                    <div class="flex items-center justify-between bg-white/5 p-3 rounded-2xl border border-white/5 hover:bg-white/10 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <img src="${flagUrl}" alt="${code}" class="w-6 rounded-[2px] shadow-sm">
+                            <span class="text-[10px] font-bold text-gray-300 uppercase tracking-wider">${code}</span>
+                        </div>
+                        <span class="text-xs font-black text-[#ff89a2]">${count}</span>
+                    </div>
+                `;
+            });
+            
+            if (currentStats['UNKNOWN']) {
+                html += `
+                    <div class="flex items-center justify-between bg-white/5 p-3 rounded-2xl border border-white/5 hover:bg-white/10 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-4 bg-gray-600 rounded-[2px] shadow-sm flex items-center justify-center text-[8px] text-white">?</div>
+                            <span class="text-[10px] font-bold text-gray-300 uppercase tracking-wider">Otros</span>
+                        </div>
+                        <span class="text-xs font-black text-[#ff89a2]">${currentStats['UNKNOWN']}</span>
+                    </div>
+                `;
+            }
+            
+            list.innerHTML = html || '<p class="text-center text-xs text-gray-500 italic py-4">Aún no hay visitas registradas.</p>';
+            document.getElementById('modal-stats').classList.remove('hidden');
+        };
+        window.closeStats = () => document.getElementById('modal-stats').classList.add('hidden');
+
+        window.openMessages = async () => { 
+            document.getElementById('modal-secrets').classList.remove('hidden'); 
+            lastReadTimestamp = Math.floor(Date.now()/1000); 
+            updateUnreadCount(); 
+            
+            if (isFirebaseActive && currentUser) {
+                const userReadRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'lastRead');
+                await setDoc(userReadRef, { timestamp: serverTimestamp() }, { merge: true });
+            }
+        };
+        window.closeMessages = () => document.getElementById('modal-secrets').classList.add('hidden');
+
+        function renderGrids() {
+            document.getElementById('carrete-grid').innerHTML = galleryImages.map((img, i) => `
+                <div class="relative overflow-hidden rounded-[2rem] cursor-pointer border border-white/5 hover:border-[#ff89a2]/50 transition-all group shadow-lg" onclick="openLightbox('${img}', ${i})">
+                    <img src="${img}" class="w-full h-auto transition-transform duration-1000 group-hover:scale-110" alt="Gallery">
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><i data-lucide="zoom-in" class="text-white w-5 h-5"></i></div>
+                </div>
+            `).join('');
+            document.getElementById('recuerdos-grid').innerHTML = recuerdosImages.map((img, i) => `
+                <div class="flex flex-col items-center">
+                    <div class="relative rounded-3xl overflow-hidden border border-[#ff89a2]/30 shadow-[0_0_30px_rgba(255,137,162,0.15)] bg-[#111]/50 cursor-pointer group hover:border-[#ff89a2] transition-all" onclick="openLightbox('${img}', ${i})">
+                        <img src="${img}" class="w-full h-auto object-contain transition-transform duration-1000 group-hover:scale-105" alt="Memory">
+                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><i data-lucide="zoom-in" class="text-white w-8 h-8"></i></div>
+                    </div>
+                    <div class="mt-3 text-center"><span class="font-msg text-[12px] text-[#ff89a2] italic tracking-wider drop-shadow-md">${i===0 ? "Mi pato y yo ♡" : "♡"}</span></div>
+                </div>
+            `).join('');
+        }
+
+        window.openLightbox = (img, index) => { currentGalleryIndex = index; document.getElementById('lightbox-img').src = img; document.getElementById('lightbox').classList.remove('hidden'); };
+        window.closeLightbox = () => document.getElementById('lightbox').classList.add('hidden');
+        window.nextImg = (e) => { e.stopPropagation(); const list = activeTab === 'RECUERDOS' ? recuerdosImages : galleryImages; currentGalleryIndex = (currentGalleryIndex + 1) % list.length; document.getElementById('lightbox-img').src = list[currentGalleryIndex]; };
+        window.prevImg = (e) => { e.stopPropagation(); const list = activeTab === 'RECUERDOS' ? recuerdosImages : galleryImages; currentGalleryIndex = (currentGalleryIndex - 1 + list.length) % list.length; document.getElementById('lightbox-img').src = list[currentGalleryIndex]; };
+
+        function initDate() {
+            const now = new Date();
+            const months = ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+            document.getElementById('cal-day').innerText = now.getDate();
+            document.getElementById('cal-month').innerText = months[now.getMonth()];
+            document.getElementById('days-passed').innerText = `${Math.floor((now - new Date('2023-03-03')) / (1000 * 60 * 60 * 24))} DÍAS`;
+            const d = now.getDate();
+            let lastThird = d < 3 ? new Date(now.getFullYear(), now.getMonth()-1, 3) : new Date(now.getFullYear(), now.getMonth(), 3);
+            let nextThird = d < 3 ? new Date(now.getFullYear(), now.getMonth(), 3) : new Date(now.getFullYear(), now.getMonth()+1, 3);
+            document.getElementById('fill-percent').innerText = Math.round(Math.max(0, Math.min(100, ((now - lastThird) / (nextThird - lastThird)) * 100))) + '%';
+            const left = Math.ceil((nextThird - now) / (1000 * 60 * 60 * 24));
+            document.getElementById('days-left-msg').innerText = left === 0 ? "¡Hoy es el 03!" : `Faltan ${left} d`;
+        }
+
+        function createRipple(e) {
+            const r = document.createElement('div');
+            r.className = 'ripple-ring'; r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px';
+            document.body.appendChild(r); setTimeout(() => r.remove(), 600);
+        }
+        
+        function setLang(l) {
+            lang = l;
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('text-[#ff89a2]'));
+            document.getElementById('btn-'+l.toLowerCase()).classList.add('text-[#ff89a2]');
+            initDate();
+        }
+        window.setLang = setLang;
+    </script>
+</body>
+</html>
